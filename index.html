@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>hoşgeldin aşkım ♥ — Stil Oyunu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf5f1;
+      --surface: rgba(255, 255, 255, 0.92);
+      --ink: #2b1f1c;
+      --muted: #7c6760;
+      --line: rgba(226, 199, 188, 0.72);
+      --rose: #e86382;
+      --rose-deep: #cf4467;
+      --peach: #f6b394;
+      --lavender: #a88be2;
+      --mint: #42b883;
+      --butter: #f2c64d;
+      --shadow-lg: 0 22px 48px rgba(74, 38, 44, 0.13);
+      --shadow-sm: 0 8px 22px rgba(74, 38, 44, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(246, 179, 148, 0.34), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(168, 139, 226, 0.28), transparent 38%),
+        radial-gradient(circle at 50% 94%, rgba(132, 214, 180, 0.24), transparent 44%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .app {
+      position: relative;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 15px 22px;
+      z-index: 2;
+    }
+    .hidden { display: none !important; }
+
+    /* Ambient floating hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg-heart {
+      position: absolute;
+      bottom: -24px;
+      font-size: 14px;
+      opacity: 0.22;
+      color: var(--rose);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.24; }
+      85% { opacity: 0.2; }
+      100% { transform: translateY(-108dvh) rotate(28deg); opacity: 0; }
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #fff;
+      font-size: 13px;
+      box-shadow: 0 5px 14px rgba(232, 99, 130, 0.35);
+    }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .pill-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* WELCOME SCREEN */
+    .welcome-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8px 0 14px;
+    }
+    .welcome-card {
+      width: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 24px 18px 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .pixel-badge {
+      display: inline-block;
+      font-family: "Silkscreen", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe5ec, #f1e6ff);
+      color: #9e3d5b;
+      border: 1px solid #f7c7d6;
+      margin-bottom: 12px;
+    }
+    .welcome-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 33px;
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0 0 12px;
+      background: linear-gradient(135deg, #d84b72, #8e63cc, #e37b66);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titlePop 0.9s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+    .welcome-title .char {
+      display: inline-block;
+      animation: charWave 2.4s ease-in-out infinite;
+    }
+    @keyframes titlePop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.88); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes charWave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Pixel Canvas Frame (Retro Game Window) */
+    .pixel-frame {
+      background: #fff9f5;
+      border: 2px solid #ecd6cc;
+      border-radius: 20px;
+      padding: 8px;
+      margin: 10px 0 14px;
+      box-shadow: inset 0 2px 8px rgba(90, 50, 40, 0.05);
+    }
+    .pixel-frame-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+    .win-dots { display: flex; gap: 5px; }
+    .win-dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .win-dots span:nth-child(1) { background: #f28b9b; }
+    .win-dots span:nth-child(2) { background: #f6ce74; }
+    .win-dots span:nth-child(3) { background: #8ed2b4; }
+    .scene-counter {
+      font-family: "Silkscreen", ui-monospace, monospace;
+      font-size: 9px;
+      color: var(--muted);
+    }
+    .pixel-canvas {
+      width: 100%;
+      aspect-ratio: 280 / 116;
+      border-radius: 13px;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 1px solid #f0dfd6;
+    }
+    .scene-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8b4d62;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .welcome-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .btn-game {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #e86382 0%, #b77de0 100%);
+      box-shadow: 0 12px 26px rgba(215, 92, 134, 0.34), 0 4px 0 #b84266;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-game:active {
+      transform: translateY(3px);
+      box-shadow: 0 6px 14px rgba(215, 92, 134, 0.28), 0 1px 0 #b84266;
+    }
+    .btn-ghost {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* XP / LEVEL BAR (Gamified header) */
+    .xp-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .xp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .lv-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "Silkscreen", ui-monospace, monospace;
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe3ec, #ede2ff);
+      color: #7d3f85;
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #efe2da;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--peach), var(--rose), var(--lavender));
+      transition: width 0.3s ease;
+    }
+
+    /* CATEGORY MENU */
+    .group-title {
+      font-family: "Silkscreen", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: #937871;
+      margin: 14px 4px 10px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+    .cat-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(239, 224, 215, 0.9);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+    .cat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(74, 38, 44, 0.11); }
+    .cat-card:active { transform: scale(0.97); }
+    .cat-cover {
+      position: relative;
+      width: 100%;
+      height: 124px;
+      background: #f8f2ee;
+      overflow: hidden;
+    }
+    .cat-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .cat-card:hover .cat-cover img { transform: scale(1.04); }
+    .cat-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.92);
+      color: #6a4c56;
+    }
+    .cat-badge.done { background: #2c9f6e; color: #fff; }
+    .cat-body { padding: 10px 12px 12px; }
+    .cat-name { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+    .cat-sub { font-size: 11px; color: var(--muted); margin-bottom: 7px; font-weight: 600; }
+    .mini-bar { height: 5px; border-radius: 999px; background: #efe2da; overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--peach), var(--rose), var(--lavender)); }
+
+    /* TINDER CARD STACK STAGE */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-progress {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px 12px;
+    }
+    .stage-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .deck-area {
+      position: relative;
+      flex: 1;
+      min-height: 365px;
+      max-height: 58dvh;
+      perspective: 1000px;
+      margin: 2px 0;
+    }
+    .swipe-card {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+      will-change: transform, opacity;
+    }
+    .swipe-card.back-2 {
+      transform: scale(0.91) translateY(18px);
+      opacity: 0.55;
+      z-index: 1;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .swipe-card.back-1 {
+      transform: scale(0.955) translateY(9px);
+      opacity: 0.85;
+      z-index: 2;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .swipe-card.front {
+      z-index: 3;
+      cursor: grab;
+      transition: transform 0.28s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.22s ease;
+    }
+    .swipe-card.front.dragging {
+      cursor: grabbing;
+      transition: none;
+    }
+    .swipe-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: linear-gradient(180deg, #fcf9f7 0%, #f8f2ee 100%);
+      pointer-events: none;
+    }
+
+    .card-top-badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4f3a36;
+      z-index: 5;
+    }
+    .zoom-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(43, 31, 28, 0.65);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 5;
+      border: none;
+    }
+
+    /* Tinder Stamp Overlays */
+    .stamp {
+      position: absolute;
+      top: 26px;
+      padding: 7px 14px;
+      border-radius: 14px;
+      border: 3.5px solid;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .stamp-like {
+      left: 18px;
+      color: #1f9d68;
+      border-color: #1f9d68;
+      transform: rotate(-14deg);
+    }
+    .stamp-nope {
+      right: 18px;
+      color: #e0465e;
+      border-color: #e0465e;
+      transform: rotate(14deg);
+    }
+    .stamp-super {
+      left: 50%;
+      top: auto;
+      bottom: 42px;
+      transform: translateX(-50%) rotate(-4deg);
+      color: #8c4fd6;
+      border-color: #8c4fd6;
+    }
+
+    /* Tinder Action Bar */
+    .controls-shell {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 10px 10px 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .swipe-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #9a837b;
+      padding: 0 8px 8px;
+    }
+    .tinder-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .act-btn {
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(64, 34, 38, 0.1);
+      transition: transform 0.12s cubic-bezier(0.22, 1.4, 0.36, 1);
+      flex-shrink: 0;
+    }
+    .act-btn:active { transform: scale(0.88); }
+    .act-btn:hover { transform: translateY(-2px); }
+    .act-btn .sub { font-size: 9px; font-weight: 700; margin-top: 1px; }
+
+    .act-undo { width: 42px; height: 42px; background: #f8f0ea; color: #7a6158; font-size: 16px; }
+    .act-1 { width: 56px; height: 56px; background: linear-gradient(145deg, #ffe5e9, #ffc4cf); color: #cc334d; font-size: 20px; }
+    .act-2 { width: 44px; height: 44px; background: #ffefe2; color: #b86228; font-size: 14px; }
+    .act-3 { width: 44px; height: 44px; background: #fff7dc; color: #9c7413; font-size: 14px; }
+    .act-4 { width: 56px; height: 56px; background: linear-gradient(145deg, #e1faee, #b8f0d5); color: #198253; font-size: 21px; }
+    .act-5 { width: 52px; height: 52px; background: linear-gradient(145deg, #f3e4ff, #dec1ff); color: #7634b8; font-size: 19px; box-shadow: 0 8px 18px rgba(140, 79, 214, 0.24); }
+    .act-btn:disabled { opacity: 0.35; pointer-events: none; }
+
+    /* PIXEL LOVE INTERMISSION OVERLAY (Every 20-30 questions!) */
+    .intermission {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 27, 34, 0.52);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+      animation: fadeIn 0.25s ease;
+    }
+    .intermission-box {
+      width: 100%;
+      max-width: 420px;
+      background: #fffaf7;
+      border: 2px solid #f2cfd8;
+      border-radius: 26px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 26px 60px rgba(45, 20, 30, 0.3);
+      text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .intermission-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: #c8466a;
+      margin: 4px 0 8px;
+    }
+    .intermission-skip {
+      margin-top: 10px;
+      border: none;
+      background: #f6e7ec;
+      color: #8f3e57;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.84) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    /* Burst particles */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      z-index: 55;
+      animation: burstFly 0.8s ease-out forwards;
+    }
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); }
+    }
+
+    /* EXPORT / SUMMARY */
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid #fff;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow-lg);
+      margin: auto 0;
+      text-align: center;
+    }
+    .panel h1 { font-family: "Fraunces", Georgia, serif; font-size: 26px; margin: 4px 0 8px; }
+    .panel p { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0 0 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 16px; }
+    .stat-box { background: #faf2ee; border: 1px solid var(--line); border-radius: 16px; padding: 11px 6px; }
+    .stat-box strong { display: block; font-size: 20px; }
+    .stat-box span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .cat-breakdown {
+      text-align: left;
+      background: #faf6f3;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .cat-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #eadfd6;
+    }
+    .cat-breakdown-row:last-child { border-bottom: none; }
+    .code-box {
+      width: 100%;
+      height: 74px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #faf7f5;
+      padding: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #5b4c45;
+      resize: none;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #2b1f1c;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 70;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 12, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+    .lightbox img { max-width: 100%; max-height: 92dvh; border-radius: 18px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <div id="bgHearts" class="bg-hearts"></div>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <div id="topbar" class="topbar hidden">
+      <div class="brand">
+        <span class="brand-dot">♥</span>
+        <span>Stil Oyunu</span>
+      </div>
+      <div class="top-actions">
+        <button id="backCatsBtn" class="pill-btn hidden">← Kategoriler</button>
+        <button id="soundBtn" class="pill-btn" title="Oyun sesleri">🔊</button>
+        <button id="exportTopBtn" class="pill-btn">♥ <span id="topRatedCount">0</span></button>
+      </div>
+    </div>
+
+    <!-- 1. ANIMATED WELCOME SCREEN -->
+    <section id="welcomeScreen" class="welcome-wrap">
+      <div class="welcome-card">
+        <div class="pixel-badge">EMRE ♥ KADO • STİL OYUNU</div>
+        <h1 id="welcomeHeading" class="welcome-title">hoşgeldin aşkım ♥</h1>
+
+        <div class="pixel-frame">
+          <div class="pixel-frame-head">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span id="welcomeSceneTag" class="scene-counter">SAHNE 1/5</span>
+          </div>
+          <canvas id="welcomeCanvas" class="pixel-canvas"></canvas>
+          <div id="welcomeCaption" class="scene-caption"></div>
+        </div>
+
+        <p class="welcome-desc">
+          Sana en güzel hediyeleri seçebilmem için minik bir oyun hazırladım!
+          Kategori seç, beğendiklerini <strong>sağa</strong>, bayıldıklarını <strong>yukarı</strong>,
+          tarzın olmayanları <strong>sola</strong> kaydır ♥
+        </p>
+
+        <button id="enterGameBtn" class="btn-game">Oyuna Başlayalım ♥</button>
+        <button id="nextWelcomeSceneBtn" class="btn-ghost" style="margin-top:9px; font-size:12px; padding:9px;">
+          Sıradaki Piksel Aşk Sahnesini İzle ↻
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. CATEGORY PICKER HOME -->
+    <section id="homeScreen" class="hidden">
+      <div class="xp-card">
+        <div class="xp-top">
+          <span id="levelBadge" class="lv-tag">LV.1 STİL KAŞİFİ</span>
+          <span id="homeTotalText">0 / 0 puanlandı</span>
+        </div>
+        <div class="bar-track"><div id="xpFill" class="bar-fill"></div></div>
+      </div>
+
+      <div id="categoryGroups"></div>
+
+      <div style="margin-top:16px;">
+        <button id="homeExportBtn" class="btn-game">Sonuçları İndir / Emre'ye Gönder ♥</button>
+      </div>
+    </section>
+
+    <!-- 3. TINDER SWIPE STAGE -->
+    <section id="stageScreen" class="stage hidden">
+      <div class="stage-progress">
+        <div class="stage-progress-meta">
+          <span id="progressCount">Kategori: 0 / 0</span>
+          <span id="comboText">♥ Seri: 0</span>
+        </div>
+        <div class="bar-track"><div id="progressFill" class="bar-fill"></div></div>
+      </div>
+
+      <div id="deckArea" class="deck-area">
+        <!-- 3 stacked cards rendered dynamically -->
+      </div>
+
+      <div class="controls-shell">
+        <div class="swipe-hint">
+          <span>← Sola: Pas (1)</span>
+          <span>↑ Yukarı: Bayıldım (5)</span>
+          <span>Sağa: Beğendim (4) →</span>
+        </div>
+        <div class="tinder-bar">
+          <button id="undoBtn" class="act-btn act-undo" title="Geri Al">↩</button>
+          <button class="act-btn act-1" data-score="1" title="Hiç değil (1)">✕<span class="sub">1</span></button>
+          <button class="act-btn act-2" data-score="2" title="Pek değil (2)">2<span class="sub">Pek</span></button>
+          <button class="act-btn act-3" data-score="3" title="İdare eder (3)">3<span class="sub">Eh</span></button>
+          <button class="act-btn act-4" data-score="4" title="Beğendim (4)">♥<span class="sub">4</span></button>
+          <button class="act-btn act-5" data-score="5" title="Bayıldım! (5)">★<span class="sub">5</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPORT / SUMMARY SCREEN -->
+    <section id="exportScreen" class="panel hidden">
+      <div class="pixel-badge">GÖREV ÖZETİ ♥</div>
+      <h1 id="exportTitle">Harikasın Aşkım!</h1>
+      <p id="exportSub">Tüm puanların ve eşleşen ürün görselleri telefonunda saklandı. Dosyayı indirip ya da kodu kopyalayıp Emre'ye atabilirsin ♥</p>
+
+      <div class="stats-grid">
+        <div class="stat-box"><strong id="statTotal">0</strong><span>Puanlanan</span></div>
+        <div class="stat-box"><strong id="statAvg">0.0</strong><span>Ortalama</span></div>
+        <div class="stat-box"><strong id="statLoved">0</strong><span>Beğendiklerin</span></div>
+      </div>
+
+      <div id="catBreakdown" class="cat-breakdown"></div>
+
+      <button id="downloadBtn" class="btn-game">Sonuç Dosyasını İndir (puanlar.json)</button>
+      <button id="copyBtn" class="btn-ghost">Sonuç Kodunu Kopyala (WhatsApp için)</button>
+      <button id="returnHomeBtn" class="btn-ghost">← Kategorilere Dön & Devam Et</button>
+
+      <textarea id="exportPreview" class="code-box" readonly></textarea>
+    </section>
+  </div>
+
+  <!-- PIXEL LOVE INTERMISSION POPUP (Every 20-30 answers) -->
+  <div id="intermission" class="intermission hidden">
+    <div class="intermission-box">
+      <div class="pixel-badge" id="interBadge">AŞK MOLASI ♥</div>
+      <div class="intermission-title" id="interTitle">Harika gidiyorsun aşkım!</div>
+      <div class="pixel-frame" style="margin:8px 0;">
+        <canvas id="interCanvas" class="pixel-canvas"></canvas>
+        <div id="interCaption" class="scene-caption"></div>
+      </div>
+      <button id="interCloseBtn" class="intermission-skip">Devam Et ♥</button>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightboxImg" src="" alt="Yakın görünüm" />
+  </div>
+
+  <script src="./categories_index.js"></script>
+  <script src="./pixel_scenes.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "hediye_secici_ratings_v2";
+      const ORDER_PREFIX = "hediye_secici_order_v2_";
+
+      const categories = Array.isArray(window.CATEGORIES_INDEX) ? window.CATEGORIES_INDEX : [];
+      const catBySlug = new Map(categories.map((c) => [c.slug, c]));
+      window.CATEGORY_ITEMS = window.CATEGORY_ITEMS || {};
+
+      // Floating ambient hearts
+      (function spawnBgHearts() {
+        const wrap = document.getElementById("bgHearts");
+        const symbols = ["♥", "✦", "♡"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("span");
+          el.className = "bg-heart";
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${(i * 6.4 + 2) % 98}%`;
+          el.style.animationDuration = `${11 + (i % 7) * 2.2}s`;
+          el.style.animationDelay = `${-(i * 1.4)}s`;
+          el.style.fontSize = `${11 + (i % 4) * 3}px`;
+          wrap.appendChild(el);
+        }
+      })();
+
+      // Animate "hoşgeldin aşkım ♥" letter-by-letter
+      (function animateHeading() {
+        const h = document.getElementById("welcomeHeading");
+        const txt = h.textContent;
+        h.innerHTML = "";
+        Array.from(txt).forEach((ch, idx) => {
+          const span = document.createElement("span");
+          span.className = "char";
+          span.textContent = ch === " " ? "\u00A0" : ch;
+          span.style.animationDelay = `${idx * 0.08}s`;
+          h.appendChild(span);
+        });
+      })();
+
+      // Lightweight 8-bit Web Audio synth (zero external files)
+      let soundOn = true;
+      let audioCtx = null;
+      function playTone(type) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const notes =
+            type === "super"
+              ? [523, 659, 784, 1046]
+              : type === "like"
+              ? [523, 659]
+              : type === "nope"
+              ? [260, 195]
+              : [420];
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type === "nope" ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            gain.gain.setValueAtTime(0.08, now + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.15);
+          });
+        } catch (_) {}
+      }
+
+      function spawnBurst(x, y, symbol, color) {
+        for (let i = 0; i < 8; i++) {
+          const p = document.createElement("span");
+          p.className = "burst-particle";
+          p.textContent = symbol;
+          p.style.color = color;
+          p.style.left = `${x}px`;
+          p.style.top = `${y}px`;
+          const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+          const dist = 46 + Math.random() * 48;
+          p.style.setProperty("--tx", `${Math.round(Math.cos(ang) * dist)}px`);
+          p.style.setProperty("--ty", `${Math.round(Math.sin(ang) * dist - 22)}px`);
+          p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 50)}deg`);
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 820);
+        }
+      }
+
+      function loadRatings() {
+        try {
+          const obj = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return obj && typeof obj === "object" ? obj : {};
+        } catch (_) {
+          return {};
+        }
+      }
+      function saveRatings(obj) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+
+      let ratings = loadRatings();
+      let activeSlug = null;
+      let activeOrder = [];
+      let activeMap = new Map();
+      let historyStack = [];
+      let sessionStreak = 0;
+      let nextIntermissionAt = 22 + Math.floor(Math.random() * 7); // 22..28 soru arası
+      let intermissionSceneCursor = 0;
+      let welcomeStage = null;
+      let interStage = null;
+      let isAnimatingSwipe = false;
+
+      const topbar = document.getElementById("topbar");
+      const welcomeScreen = document.getElementById("welcomeScreen");
+      const homeScreen = document.getElementById("homeScreen");
+      const stageScreen = document.getElementById("stageScreen");
+      const exportScreen = document.getElementById("exportScreen");
+      const backCatsBtn = document.getElementById("backCatsBtn");
+      const soundBtn = document.getElementById("soundBtn");
+      const undoBtn = document.getElementById("undoBtn");
+      const topRatedCount = document.getElementById("topRatedCount");
+      const deckArea = document.getElementById("deckArea");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function countRatedInCategory(slug) {
+        let n = 0;
+        for (const v of Object.values(ratings)) {
+          if (v && v.category_slug === slug) n++;
+        }
+        return n;
+      }
+
+      function getLevelInfo(totalRated) {
+        if (totalRated >= 500) return { lv: 6, title: "EFSANE STİLİST", pct: 100 };
+        if (totalRated >= 300) return { lv: 5, title: "MODA KRALİÇESİ", pct: ((totalRated - 300) / 200) * 100 };
+        if (totalRated >= 180) return { lv: 4, title: "ZEVK GURUSU", pct: ((totalRated - 180) / 120) * 100 };
+        if (totalRated >= 90) return { lv: 3, title: "TREND AVCISI", pct: ((totalRated - 90) / 90) * 100 };
+        if (totalRated >= 30) return { lv: 2, title: "MODA PERİSİ", pct: ((totalRated - 30) / 60) * 100 };
+        return { lv: 1, title: "STİL KAŞİFİ", pct: (totalRated / 30) * 100 };
+      }
+
+      // Start Welcome Screen Pixel Animation Loop (Scene 1 -> Scene 2 -> Scene 3 -> Scene 4 -> Scene 5)
+      function startWelcomeAnimation() {
+        if (welcomeStage) welcomeStage.stop();
+        const canvas = document.getElementById("welcomeCanvas");
+        const cap = document.getElementById("welcomeCaption");
+        const tag = document.getElementById("welcomeSceneTag");
+        welcomeStage = window.PixelLoveEngine.createPixelStage(canvas, {
+          mode: "loop_all",
+          sceneIndex: 0,
+          onSceneChange(scene, idx) {
+            cap.textContent = scene.caption;
+            tag.textContent = `SAHNE ${idx + 1}/${window.PixelLoveEngine.SCENES.length}`;
+          },
+        });
+
+        const ratedN = Object.keys(ratings).length;
+        const enterBtn = document.getElementById("enterGameBtn");
+        enterBtn.textContent = ratedN > 0 ? `Kaldığımız Yerden Devam ♥ (${ratedN} puan)` : "Oyuna Başlayalım ♥";
+      }
+
+      function showIntermission(doneTotal) {
+        const overlay = document.getElementById("intermission");
+        const canvas = document.getElementById("interCanvas");
+        const cap = document.getElementById("interCaption");
+        const title = document.getElementById("interTitle");
+        const badge = document.getElementById("interBadge");
+
+        const messages = [
+          "Süpersin aşkım, tarzın efsane ♥",
+          "Emre notlarını alıyor, harika gidiyorsun ♥",
+          "Biraz aşk molası — sonra devam ♥",
+          "En güzel hediyeye çok az kaldı ♥",
+          "Kraliçe seçimleri devam ediyor ♥",
+        ];
+        const idx = intermissionSceneCursor % window.PixelLoveEngine.SCENES.length;
+        intermissionSceneCursor++;
+
+        badge.textContent = `${doneTotal} ÜRÜN TAMAMLANDI ♥`;
+        title.textContent = messages[idx % messages.length];
+        overlay.classList.remove("hidden");
+        playTone("super");
+
+        if (interStage) interStage.stop();
+        interStage = window.PixelLoveEngine.createPixelStage(canvas, {
+          mode: "single",
+          sceneIndex: idx,
+          onSceneChange(scene) { cap.textContent = scene.caption; },
+          onComplete() { closeIntermission(); },
+        });
+      }
+
+      function closeIntermission() {
+        const overlay = document.getElementById("intermission");
+        overlay.classList.add("hidden");
+        if (interStage) {
+          interStage.stop();
+          interStage = null;
+        }
+      }
+
+      function loadCategoryScript(cat) {
+        return new Promise((resolve, reject) => {
+          if (Array.isArray(window.CATEGORY_ITEMS[cat.slug])) return resolve(window.CATEGORY_ITEMS[cat.slug]);
+          const s = document.createElement("script");
+          s.src = cat.data_file;
+          s.onload = () => resolve(window.CATEGORY_ITEMS[cat.slug] || []);
+          s.onerror = () => reject(new Error("Kategori yüklenemedi"));
+          document.body.appendChild(s);
+        });
+      }
+
+      function getStableOrder(slug, items) {
+        const ids = items.map((p) => p.id);
+        const key = ORDER_PREFIX + slug;
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (Array.isArray(saved) && saved.length === ids.length) {
+            const set = new Set(ids);
+            if (saved.every((id) => set.has(id))) return saved;
+          }
+        } catch (_) {}
+        const shuffled = ids.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        try { localStorage.setItem(key, JSON.stringify(shuffled)); } catch (_) {}
+        return shuffled;
+      }
+
+      function renderHome() {
+        if (welcomeStage) { welcomeStage.stop(); welcomeStage = null; }
+        activeSlug = null;
+        topbar.classList.remove("hidden");
+        welcomeScreen.classList.add("hidden");
+        homeScreen.classList.remove("hidden");
+        stageScreen.classList.add("hidden");
+        exportScreen.classList.add("hidden");
+        backCatsBtn.classList.add("hidden");
+
+        const totalCatalog = categories.reduce((a, c) => a + c.count, 0);
+        const totalRated = Object.keys(ratings).length;
+        topRatedCount.textContent = String(totalRated);
+        document.getElementById("homeTotalText").textContent = `${totalRated} / ${totalCatalog} puanlandı`;
+
+        const lv = getLevelInfo(totalRated);
+        document.getElementById("levelBadge").textContent = `LV.${lv.lv} ${lv.title}`;
+        document.getElementById("xpFill").style.width = `${Math.max(5, Math.round(lv.pct))}%`;
+
+        const groups = {};
+        for (const c of categories) {
+          const g = c.group || "Kategoriler";
+          (groups[g] = groups[g] || []).push(c);
+        }
+
+        const container = document.getElementById("categoryGroups");
+        container.innerHTML = "";
+        for (const [gName, list] of Object.entries(groups)) {
+          const h = document.createElement("div");
+          h.className = "group-title";
+          h.textContent = gName;
+          container.appendChild(h);
+
+          const grid = document.createElement("div");
+          grid.className = "cat-grid";
+          for (const cat of list) {
+            const done = countRatedInCategory(cat.slug);
+            const pct = Math.min(100, Math.round((done / Math.max(cat.count, 1)) * 100));
+            const isDone = done >= cat.count;
+            const card = document.createElement("button");
+            card.className = "cat-card";
+            card.innerHTML = `
+              <div class="cat-cover">
+                <img src="${cat.cover}" loading="lazy" alt="${cat.name}" />
+                <span class="cat-badge ${isDone ? "done" : ""}">${isDone ? "✓ Bitti" : `${cat.count} ürün`}</span>
+              </div>
+              <div class="cat-body">
+                <div class="cat-name">${cat.name}</div>
+                <div class="cat-sub">${done} / ${cat.count} puanlandı</div>
+                <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+            card.addEventListener("click", () => openCategory(cat.slug));
+            grid.appendChild(card);
+          }
+          container.appendChild(grid);
+        }
+      }
+
+      async function openCategory(slug) {
+        const cat = catBySlug.get(slug);
+        if (!cat) return;
+        showToast(`${cat.name} kartları hazırlanıyor ♥`);
+        try {
+          const items = await loadCategoryScript(cat);
+          activeSlug = slug;
+          activeMap = new Map(items.map((p) => [p.id, p]));
+          activeOrder = getStableOrder(slug, items);
+          historyStack = activeOrder.filter((id) => ratings[id] != null);
+          renderStage();
+        } catch (_) {
+          showToast("Yüklenemedi, tekrar dene.");
+        }
+      }
+
+      function getRemainingInActive() {
+        return activeOrder.filter((id) => ratings[id] == null);
+      }
+
+      function buildCardElement(item, layerClass) {
+        const card = document.createElement("div");
+        card.className = `swipe-card ${layerClass}`;
+        card.dataset.id = item.id;
+        card.innerHTML = `
+          <span class="card-top-badge">${item.category}</span>
+          <img src="${item.image}" alt="Ürün fotoğrafı" draggable="false" />
+          <button class="zoom-pill" type="button">Büyüt</button>
+          <div class="stamp stamp-like">BEĞENDİM ♥</div>
+          <div class="stamp stamp-nope">PAS ✕</div>
+          <div class="stamp stamp-super">BAYILDIM ★</div>
+        `;
+        card.querySelector(".zoom-pill").addEventListener("click", (e) => {
+          e.stopPropagation();
+          lightboxImg.src = item.image;
+          lightbox.classList.remove("hidden");
+        });
+        return card;
+      }
+
+      function attachTinderDrag(cardEl) {
+        let startX = 0, startY = 0, curX = 0, curY = 0;
+        let dragging = false;
+        const likeStamp = cardEl.querySelector(".stamp-like");
+        const nopeStamp = cardEl.querySelector(".stamp-nope");
+        const superStamp = cardEl.querySelector(".stamp-super");
+
+        function onStart(clientX, clientY, target) {
+          if (isAnimatingSwipe) return;
+          if (target && target.closest(".zoom-pill")) return;
+          dragging = true;
+          startX = clientX;
+          startY = clientY;
+          curX = 0;
+          curY = 0;
+          cardEl.classList.add("dragging");
+        }
+
+        function onMove(clientX, clientY) {
+          if (!dragging) return;
+          curX = clientX - startX;
+          curY = clientY - startY;
+          const rot = curX * 0.065;
+          cardEl.style.transform = `translate(${curX}px, ${curY}px) rotate(${rot}deg)`;
+
+          const likeOp = Math.max(0, Math.min(1, (curX - 24) / 85));
+          const nopeOp = Math.max(0, Math.min(1, (-curX - 24) / 85));
+          const superOp = Math.max(0, Math.min(1, (-curY - 40) / 80)) * (Math.abs(curX) < 95 ? 1 : 0);
+
+          likeStamp.style.opacity = String(likeOp);
+          nopeStamp.style.opacity = String(nopeOp);
+          superStamp.style.opacity = String(superOp);
+        }
+
+        function onEnd() {
+          if (!dragging) return;
+          dragging = false;
+          cardEl.classList.remove("dragging");
+
+          if (curY < -95 && Math.abs(curX) < 110) {
+            triggerSwipeDecision(5, "up");
+          } else if (curX > 90) {
+            triggerSwipeDecision(4, "right");
+          } else if (curX < -90) {
+            triggerSwipeDecision(1, "left");
+          } else {
+            cardEl.style.transform = "translate(0px, 0px) rotate(0deg)";
+            likeStamp.style.opacity = "0";
+            nopeStamp.style.opacity = "0";
+            superStamp.style.opacity = "0";
+          }
+        }
+
+        cardEl.addEventListener("pointerdown", (e) => {
+          cardEl.setPointerCapture(e.pointerId);
+          onStart(e.clientX, e.clientY, e.target);
+        });
+        cardEl.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
+        cardEl.addEventListener("pointerup", onEnd);
+        cardEl.addEventListener("pointercancel", onEnd);
+      }
+
+      function renderStage() {
+        const cat = catBySlug.get(activeSlug);
+        const remaining = getRemainingInActive();
+        const doneCount = activeOrder.length - remaining.length;
+
+        if (remaining.length === 0) {
+          renderExport(
+            `${cat.name} Tamamlandı ♥`,
+            `${cat.name} kategorisindeki tüm ${activeOrder.length} ürünü puanladın aşkım! Başka kategoriye geçebilir veya sonuçları Emre'ye gönderebilirsin.`
+          );
+          return;
+        }
+
+        topbar.classList.remove("hidden");
+        welcomeScreen.classList.add("hidden");
+        homeScreen.classList.add("hidden");
+        exportScreen.classList.add("hidden");
+        stageScreen.classList.remove("hidden");
+        backCatsBtn.classList.remove("hidden");
+        undoBtn.disabled = historyStack.length === 0;
+        topRatedCount.textContent = String(Object.keys(ratings).length);
+
+        const pct = Math.round((doneCount / Math.max(activeOrder.length, 1)) * 100);
+        document.getElementById("progressCount").textContent = `${cat.name}: ${doneCount} / ${activeOrder.length} (%${pct})`;
+        document.getElementById("comboText").textContent = `♥ Seri: ${sessionStreak}`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+
+        // Render top 3 cards in stack
+        deckArea.innerHTML = "";
+        const slice = remaining.slice(0, 3);
+        for (let i = slice.length - 1; i >= 0; i--) {
+          const it = activeMap.get(slice[i]);
+          const cls = i === 0 ? "front" : i === 1 ? "back-1" : "back-2";
+          const el = buildCardElement(it, cls);
+          if (i === 0) attachTinderDrag(el);
+          deckArea.appendChild(el);
+        }
+
+        // Preload next 4 images
+        for (let i = 3; i <= 6 && i < remaining.length; i++) {
+          const nextIt = activeMap.get(remaining[i]);
+          if (nextIt) {
+            const img = new Image();
+            img.src = nextIt.image;
+          }
+        }
+      }
+
+      function triggerSwipeDecision(score, forcedDir) {
+        if (isAnimatingSwipe) return;
+        const remaining = getRemainingInActive();
+        if (remaining.length === 0) return;
+
+        const front = deckArea.querySelector(".swipe-card.front");
+        const id = remaining[0];
+        const item = activeMap.get(id);
+        isAnimatingSwipe = true;
+
+        const dir =
+          forcedDir ||
+          (score === 5 ? "up" : score === 4 ? "right" : score <= 2 ? "left" : "down");
+
+        if (front) {
+          const rect = front.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          if (dir === "up") {
+            front.querySelector(".stamp-super").style.opacity = "1";
+            front.style.transform = "translate(0px, -540px) rotate(-6deg) scale(1.04)";
+            spawnBurst(cx, cy, "★", "#9b5de5");
+            spawnBurst(cx, cy, "♥", "#ff4b6e");
+            playTone("super");
+          } else if (dir === "right") {
+            front.querySelector(".stamp-like").style.opacity = "1";
+            front.style.transform = "translate(480px, -20px) rotate(22deg)";
+            spawnBurst(cx, cy, "♥", "#2db87b");
+            playTone("like");
+          } else if (dir === "left") {
+            front.querySelector(".stamp-nope").style.opacity = "1";
+            front.style.transform = "translate(-480px, 20px) rotate(-22deg)";
+            playTone("nope");
+          } else {
+            front.style.transform = "translate(0px, 320px) scale(0.86)";
+            playTone("mid");
+          }
+          front.style.opacity = "0";
+
+          // Bring back cards forward smoothly
+          const back1 = deckArea.querySelector(".swipe-card.back-1");
+          if (back1) {
+            back1.style.transform = "scale(1) translateY(0px)";
+            back1.style.opacity = "1";
+          }
+        }
+
+        ratings[id] = {
+          id,
+          category: item.category,
+          category_slug: item.category_slug,
+          image: item.image,
+          score: Number(score),
+          ts: Date.now(),
+        };
+        historyStack.push(id);
+        sessionStreak++;
+        saveRatings(ratings);
+
+        setTimeout(() => {
+          isAnimatingSwipe = false;
+          renderStage();
+          // Her 20-30 soruda bir piksel aşk animasyonu göster!
+          if (sessionStreak >= nextIntermissionAt) {
+            nextIntermissionAt = sessionStreak + 20 + Math.floor(Math.random() * 11); // 20..30 arası
+            showIntermission(Object.keys(ratings).length);
+          }
+        }, 235);
+      }
+
+      function buildExportPayload() {
+        const list = Object.values(ratings).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        return {
+          version: 2,
+          exported_at: new Date().toISOString(),
+          rated_count: list.length,
+          ratings: list,
+        };
+      }
+
+      function renderExport(customTitle, customSub) {
+        topbar.classList.remove("hidden");
+        welcomeScreen.classList.add("hidden");
+        homeScreen.classList.add("hidden");
+        stageScreen.classList.add("hidden");
+        exportScreen.classList.remove("hidden");
+        backCatsBtn.classList.remove("hidden");
+
+        const payload = buildExportPayload();
+        const scores = payload.ratings.map((r) => r.score);
+        const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+        const loved = scores.filter((s) => s >= 4).length;
+
+        topRatedCount.textContent = String(scores.length);
+        document.getElementById("exportTitle").textContent = customTitle || "Harikasın Aşkım ♥";
+        document.getElementById("exportSub").textContent =
+          customSub ||
+          "Şimdiye kadar puanladığın tüm kategoriler ve eşleşen görseller telefonunda kaydedildi. İndirip ya da kopyalayıp Emre'ye gönderebilirsin.";
+        document.getElementById("statTotal").textContent = String(scores.length);
+        document.getElementById("statAvg").textContent = avg.toFixed(1);
+        document.getElementById("statLoved").textContent = String(loved);
+
+        const bd = document.getElementById("catBreakdown");
+        const rowsHtml = categories
+          .map((c) => {
+            const n = countRatedInCategory(c.slug);
+            if (n === 0) return "";
+            return `<div class="cat-breakdown-row"><span><strong>${c.name}</strong></span><span>${n} / ${c.count}</span></div>`;
+          })
+          .filter(Boolean)
+          .join("");
+        bd.innerHTML = rowsHtml || '<div style="color:#7c6760;">Henüz ürün puanlanmadı.</div>';
+        document.getElementById("exportPreview").value = JSON.stringify(payload);
+      }
+
+      // Button Events
+      document.getElementById("enterGameBtn").addEventListener("click", () => {
+        playTone("super");
+        renderHome();
+      });
+      document.getElementById("nextWelcomeSceneBtn").addEventListener("click", () => {
+        if (welcomeStage) welcomeStage.nextScene();
+      });
+      document.getElementById("interCloseBtn").addEventListener("click", closeIntermission);
+      document.getElementById("intermission").addEventListener("click", (e) => {
+        if (e.target.id === "intermission") closeIntermission();
+      });
+
+      backCatsBtn.addEventListener("click", renderHome);
+      document.getElementById("returnHomeBtn").addEventListener("click", renderHome);
+      document.getElementById("exportTopBtn").addEventListener("click", () => renderExport());
+      document.getElementById("homeExportBtn").addEventListener("click", () => renderExport());
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "🔊" : "🔇";
+        showToast(soundOn ? "Oyun sesleri açıldı" : "Sesler kapatıldı");
+      });
+
+      document.querySelectorAll(".act-btn[data-score]").forEach((btn) => {
+        btn.addEventListener("click", () => triggerSwipeDecision(Number(btn.dataset.score)));
+      });
+
+      undoBtn.addEventListener("click", () => {
+        if (historyStack.length === 0 || isAnimatingSwipe) return;
+        const lastId = historyStack.pop();
+        delete ratings[lastId];
+        saveRatings(ratings);
+        showToast("Son kart geri alındı ↩");
+        renderStage();
+      });
+
+      lightbox.addEventListener("click", () => lightbox.classList.add("hidden"));
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        const payload = buildExportPayload();
+        if (payload.rated_count === 0) return showToast("Önce birkaç ürün puanla aşkım ♥");
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `puanlar_${payload.rated_count}_urun.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("puanlar.json indirildi ♥");
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        const box = document.getElementById("exportPreview");
+        if (Object.keys(ratings).length === 0) return showToast("Önce birkaç ürün puanla aşkım ♥");
+        try {
+          await navigator.clipboard.writeText(box.value);
+          showToast("Sonuç kodu kopyalandı! WhatsApp'tan gönderebilirsin ♥");
+        } catch (_) {
+          box.select();
+          document.execCommand("copy");
+          showToast("Sonuç kodu kopyalandı ♥");
+        }
+      });
+
+      // Keyboard controls (Arrows + 1-5 + Z)
+      document.addEventListener("keydown", (e) => {
+        if (stageScreen.classList.contains("hidden")) return;
+        if (!document.getElementById("intermission").classList.contains("hidden")) {
+          if (e.key === "Escape" || e.key === "Enter" || e.key === " ") closeIntermission();
+          return;
+        }
+        if (e.key === "ArrowLeft") triggerSwipeDecision(1, "left");
+        else if (e.key === "ArrowRight") triggerSwipeDecision(4, "right");
+        else if (e.key === "ArrowUp") triggerSwipeDecision(5, "up");
+        else if (e.key >= "1" && e.key <= "5") triggerSwipeDecision(Number(e.key));
+        else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") undoBtn.click();
+      });
+
+      // Start on Welcome Screen
+      startWelcomeAnimation();
+    })();
+  </script>
+</body>
+</html>
