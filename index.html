@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>hoşgeldin aşkım ♥ — Stil Oyunu</title>
+  <title>hoşgeldin aşkım ♥</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -696,7 +696,7 @@
     <div id="topbar" class="topbar hidden">
       <div class="brand">
         <span class="brand-dot">♥</span>
-        <span>Stil Oyunu</span>
+        <span>EMRE ♥ KADO</span>
       </div>
       <div class="top-actions">
         <button id="backCatsBtn" class="pill-btn hidden">← Kategoriler</button>
@@ -708,7 +708,7 @@
     <!-- 1. ANIMATED WELCOME SCREEN -->
     <section id="welcomeScreen" class="welcome-wrap">
       <div class="welcome-card">
-        <div class="pixel-badge">EMRE ♥ KADO • STİL OYUNU</div>
+        <div class="pixel-badge">EMRE ♥ KADO</div>
         <h1 id="welcomeHeading" class="welcome-title">hoşgeldin aşkım ♥</h1>
 
         <div class="pixel-frame">
@@ -717,19 +717,14 @@
             <span id="welcomeSceneTag" class="scene-counter">SAHNE 1/5</span>
           </div>
           <canvas id="welcomeCanvas" class="pixel-canvas"></canvas>
-          <div id="welcomeCaption" class="scene-caption"></div>
         </div>
 
         <p class="welcome-desc">
-          Sana en güzel hediyeleri seçebilmem için minik bir oyun hazırladım!
-          Kategori seç, beğendiklerini <strong>sağa</strong>, bayıldıklarını <strong>yukarı</strong>,
-          tarzın olmayanları <strong>sola</strong> kaydır ♥
+          Beğendiklerini <strong>sağa</strong>, bayıldıklarını <strong>yukarı</strong>,
+          beğenmediklerini <strong>sola</strong> kaydır ♥
         </p>
 
-        <button id="enterGameBtn" class="btn-game">Oyuna Başlayalım ♥</button>
-        <button id="nextWelcomeSceneBtn" class="btn-ghost" style="margin-top:9px; font-size:12px; padding:9px;">
-          Sıradaki Piksel Aşk Sahnesini İzle ↻
-        </button>
+        <button id="enterGameBtn" class="btn-game">Başlayalım ♥</button>
       </div>
     </section>
 
@@ -810,7 +805,6 @@
       <div class="intermission-title" id="interTitle">Harika gidiyorsun aşkım!</div>
       <div class="pixel-frame" style="margin:8px 0;">
         <canvas id="interCanvas" class="pixel-canvas"></canvas>
-        <div id="interCaption" class="scene-caption"></div>
       </div>
       <button id="interCloseBtn" class="intermission-skip">Devam Et ♥</button>
     </div>
@@ -978,35 +972,32 @@
       function startWelcomeAnimation() {
         if (welcomeStage) welcomeStage.stop();
         const canvas = document.getElementById("welcomeCanvas");
-        const cap = document.getElementById("welcomeCaption");
         const tag = document.getElementById("welcomeSceneTag");
         welcomeStage = window.PixelLoveEngine.createPixelStage(canvas, {
           mode: "loop_all",
           sceneIndex: 0,
-          onSceneChange(scene, idx) {
-            cap.textContent = scene.caption;
+          onSceneChange(_scene, idx) {
             tag.textContent = `SAHNE ${idx + 1}/${window.PixelLoveEngine.SCENES.length}`;
           },
         });
 
         const ratedN = Object.keys(ratings).length;
         const enterBtn = document.getElementById("enterGameBtn");
-        enterBtn.textContent = ratedN > 0 ? `Kaldığımız Yerden Devam ♥ (${ratedN} puan)` : "Oyuna Başlayalım ♥";
+        enterBtn.textContent = ratedN > 0 ? `Kaldığımız Yerden Devam ♥ (${ratedN} puan)` : "Başlayalım ♥";
       }
 
       function showIntermission(doneTotal) {
         const overlay = document.getElementById("intermission");
         const canvas = document.getElementById("interCanvas");
-        const cap = document.getElementById("interCaption");
         const title = document.getElementById("interTitle");
         const badge = document.getElementById("interBadge");
 
         const messages = [
           "Süpersin aşkım, tarzın efsane ♥",
-          "Emre notlarını alıyor, harika gidiyorsun ♥",
+          "Harika gidiyorsun aşkım ♥",
           "Biraz aşk molası — sonra devam ♥",
-          "En güzel hediyeye çok az kaldı ♥",
-          "Kraliçe seçimleri devam ediyor ♥",
+          "Çok güzel seçimler ♥",
+          "Devam aşkım ♥",
         ];
         const idx = intermissionSceneCursor % window.PixelLoveEngine.SCENES.length;
         intermissionSceneCursor++;
@@ -1020,7 +1011,6 @@
         interStage = window.PixelLoveEngine.createPixelStage(canvas, {
           mode: "single",
           sceneIndex: idx,
-          onSceneChange(scene) { cap.textContent = scene.caption; },
           onComplete() { closeIntermission(); },
         });
       }
@@ -1393,9 +1383,6 @@
       document.getElementById("enterGameBtn").addEventListener("click", () => {
         playTone("super");
         renderHome();
-      });
-      document.getElementById("nextWelcomeSceneBtn").addEventListener("click", () => {
-        if (welcomeStage) welcomeStage.nextScene();
       });
       document.getElementById("interCloseBtn").addEventListener("click", closeIntermission);
       document.getElementById("intermission").addEventListener("click", (e) => {
